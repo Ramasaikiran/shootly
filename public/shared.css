@@ -92,10 +92,15 @@ mark.fill{background:#FFE58A;color:#3a2b00;padding:0 4px;border-radius:3px}
 .bill{width:100%}.bill td{padding:10px 0}.bill td:last-child{text-align:right;font-weight:600}.bill tr.t td{border-top:2px solid var(--ink);border-bottom:0}
 .band2{background:var(--ink);color:var(--bg);border-radius:20px;padding:36px 28px;margin:56px 0 0;display:grid;gap:12px}.band2 h2{margin:0}.band2 p{color:inherit;opacity:.8;margin:0;max-width:52ch}.band2 .btn{background:var(--ac);color:var(--bg);justify-self:start}
 .pxdrop{margin:0}
-.pxdrop summary{display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-height:48px;font:400 18px var(--fd);color:var(--ink)}
+.pxdrop summary{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;list-style:none;cursor:pointer;padding:14px 2px;min-height:48px;border-bottom:1.5px dashed var(--line);transition:border-color .2s}
+.pxdrop summary:hover{border-color:var(--ac)}
 .pxdrop summary::-webkit-details-marker{display:none}
-.pxdrop summary::after{content:"";width:9px;height:9px;border-right:1.5px solid var(--ac);border-bottom:1.5px solid var(--ac);transform:rotate(45deg);transition:transform .2s;flex:none}
-.pxdrop[open] summary::after{transform:rotate(-135deg)}
+.pxdrop .pxnum{font:400 36px var(--fd);color:var(--ac);white-space:nowrap}
+.pxdrop .pxnum small{font:400 14px var(--fb);color:var(--mute);margin-left:8px;font-style:normal}
+.pxdrop .pxcta{display:inline-flex;align-items:center;gap:8px;font:italic 400 17px var(--fd);color:var(--ink);transition:color .2s}
+.pxdrop summary:hover .pxcta{color:var(--ac)}
+.pxdrop .pxarrow{transition:transform .25s ease;flex:none;color:var(--ac)}
+.pxdrop[open] .pxarrow{transform:rotate(180deg)}
 .pxdrop .pricing-grid{animation:pkreveal .2s ease}
 @media (prefers-reduced-motion:reduce){.pxdrop .pricing-grid{animation:none}}
 .pricing-grid{display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
