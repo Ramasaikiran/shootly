@@ -43,14 +43,14 @@ FOOTER=f'''<footer class="foot"><div class="wrap fgrid"><div><a class="logo" hre
 <div class="wrap fbase"><span>© 2026 Shootly. All rights reserved.</span><span><a href="contact.html">Support and grievance</a></span></div></footer>'''
 CATS=[("Birthday","Parties, cake moments, candid fun"),("Family","Portraits at home or outdoors"),("Graduation","Convocation and campus shoots"),("Reel","Short videos for Instagram"),("Product","Clean photos for your store"),("Restaurant","Food, menu and venue content")]
 def sv(d):return f'<svg class="ti" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
-PRICING=[("Hourly","₹1,499","/hr",0,"1 creator, up to 1 hour on site, 1 edited reel delivered in 10 minutes."),
-("Half Day","₹3,999","up to 4 hrs",1,"1 creator, up to 4 hours on site, 2 edited reels — the first one in 10 minutes."),
-("Wedding Basic","₹14,999","1 day",0,"1 creator, 1 day (up to 8 hours), 3 edited reels from the day's key moments."),
-("Wedding Silver","₹44,999","2 days",0,"2 creators, 2 days of coverage, 6 edited reels across both functions."),
-("Wedding Gold","₹59,999","3 days",0,"2 creators, 3 days of coverage, 10 edited reels across every function."),
-("Wedding Platinum","₹99,999","4 days",0,"3 creators, 4 days of coverage, 15 edited reels, same-day highlight for each function."),
-("Wedding Luxe","₹1,99,999","full wedding",0,"Top-rated creators, every function covered start to finish, unlimited edited reels."),
-("Business","Customised","on request",0,"Creators, reels and turnaround scoped to your event, agreed before you pay.")]
+PRICING=[("Hourly","₹1,499","/hr",0,"A 1 hour shoot, edited and delivered as a reel in 10 minutes."),
+("Half Day","₹3,999","up to 4 hrs",1,"Birthdays, small ceremonies and short events, up to 4 hours."),
+("Wedding Basic","₹14,999","1 day",0,"One day of coverage, edited into a reel."),
+("Wedding Silver","₹44,999","2 days",0,"Two days of coverage, across multiple functions."),
+("Wedding Gold","₹59,999","3 days",0,"Three days of coverage, across multiple functions."),
+("Wedding Platinum","₹99,999","4 days",0,"Four days of coverage, with premium turnaround."),
+("Wedding Luxe","₹1,99,999","full wedding",0,"Every function covered, with our top-rated creators."),
+("Business","Customised","on request",0,"Scope and turnaround agreed with you before you pay.")]
 FEATURES=[(sv('<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/>'),"Verified creators","Every creator is ID-verified, background-checked and tracked live from arrival to delivery."),
 (sv('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/>'),"Reels in 10 minutes","Shot, cut and delivered before your event wraps. Share it while the moment is still happening."),
 (sv('<path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.3"/>'),"Live tracking","Track your creator's arrival and shoot status in the app, start to finish."),
