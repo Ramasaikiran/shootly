@@ -55,3 +55,19 @@ Contrast checked for all colour pairs (4.5:1 or better), light and dark.
 - Landing hero is a search form that GETs browse.html?type=&area=&date=.
 - Add real customer quotes later: edit PROOF in tools/build_pages.py, then `python3 tools/build_pages.py`. The section stays hidden while PROOF is empty.
 - Every main button has data-cta="..." for click tracking. No analytics is installed. If you add it, update the Privacy Policy cookie section.
+
+
+## Deploy on Vercel (serverless)
+
+`api/index.js` runs the whole app as one function, `vercel.json` sends `/api/*` to it and serves `public/` as static files. Set these environment variables in Vercel, then redeploy:
+
+- `DATABASE_URL` Postgres connection string (Supabase: use the pooler string). Add `PGSSL=require` if you get a certificate error.
+- `PUBLIC_URL` your site address, for example `https://shootly-two.vercel.app`
+- `ADMIN_EMAIL` and `ADMIN_PASSWORD` first admin account (strong password)
+- `RESEND_API_KEY` and `MAIL_FROM` email for verification and password reset
+- `TRUST_PROXY=1` so rate limits see the real visitor address
+- Payments: the Razorpay keys listed above
+
+Open `/api/health` after deploying. It shows `"db":"ok"` when the database is reachable.
+
+Known limit: uploads (portfolio photos, ID documents) are written to `/tmp` on Vercel and disappear when the instance restarts. Move them to Supabase Storage or S3 before real creators upload.

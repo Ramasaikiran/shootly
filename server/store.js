@@ -52,7 +52,14 @@ export async function createPgStore(pool) {
     chain = run.catch(() => {});
     return run;
   };
-  return wrap(d, save, { close: () => pool.end(), ping: async () => { await pool.query("SELECT 1"); } });
+  const refresh = async () => {
+    const r = await pool.query("SELECT version FROM shootly_state WHERE id = 1");
+    if (!r.rows[0] || Number(r.rows[0].version) === version) return;
+    const f = await pool.query("SELECT data, version FROM shootly_state WHERE id = 1");
+    for (const k of Object.keys(d)) delete d[k];
+    Object.assign(d, defaults(), f.rows[0].data); version = Number(f.rows[0].version);
+  };
+  return wrap(d, save, { refresh, close: () => pool.end(), ping: async () => { await pool.query("SELECT 1"); } });
 }
 
 export async function openStore(env, defaultFile) {

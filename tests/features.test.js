@@ -337,3 +337,19 @@ test("funnel: counts page views and clicks, ignores junk, admin only", () => {
   assert.equal(Object.keys(r.views).length + Object.keys(r.clicks).length, 2);
   assert.throws(() => s.funnel({ id: "u", role: "customer" }, 30), e => e.status === 403);
 });
+
+test("pg store refresh: a warm instance picks up rows another instance saved", async () => {
+  let row = null;
+  const pool = { async query(sql, args) {
+    if (/^CREATE/.test(sql)) return { rows: [] };
+    if (/^SELECT/.test(sql)) return { rows: row ? [{ data: row.data, version: row.version }] : [] };
+    if (/^INSERT/.test(sql)) { row = { data: JSON.parse(args[0]), version: 0 }; return { rows: [] }; }
+    if (/^UPDATE/.test(sql)) { if (row.version !== args[1]) return { rows: [] }; row = { data: JSON.parse(args[0]), version: row.version + 1 }; return { rows: [{ version: row.version }] }; }
+  } };
+  const a = await createPgStore(pool), b = await createPgStore(pool), ref = b.d.users;
+  a.d.users.push({ id: "u9" }); await a.save();
+  assert.equal(b.d.users.length, 0);
+  await b.refresh();
+  assert.equal(b.d.users.length, 1); assert.equal(b.d.users[0].id, "u9"); assert.ok(b.d.tokens);
+  await b.refresh(); assert.equal(b.d.users.length, 1);
+});

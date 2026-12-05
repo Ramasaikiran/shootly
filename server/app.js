@@ -91,7 +91,7 @@ return async function handler(req,res){
   if(post&&!raw&&text){try{body=JSON.parse(text);if(!body||typeof body!=="object"||Array.isArray(body))throw 0}catch{throw E(400,"Invalid JSON.")}}
   const token=(String(req.headers.cookie||"").match(/(?:^|;\s*)sid=([\w-]+)/)||[])[1];
   const ctx={req,res,ip:a,body,raw:text,token,user:service.authenticate(token),q:Object.fromEntries(url.searchParams),m,cookie:null};
-  const out=await route[2](ctx);if(post){if(route[3]?.lazy)lazySave();else await store.save()}
+  const out=await route[2](ctx);if(post){if(route[3]?.lazy&&!config.eagerSave)lazySave();else await store.save()}
   if(out&&out.__raw){res.writeHead(out.__raw.status,out.__raw.headers);return res.end(out.__raw.body)}
   send(res,200,out,ctx.cookie?{"Set-Cookie":ctx.cookie}:{})}
  catch(e){if(e instanceof HttpError){if(e.persist)await Promise.resolve(store.save()).catch(x=>console.error(x));return send(res,e.status,{error:e.message,field:e.field},e.retryAfter?{"Retry-After":String(e.retryAfter)}:{})}
