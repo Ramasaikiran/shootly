@@ -56,6 +56,6 @@ if (demo && !store.d.users.some(u => u.email === "customer@demo.test")) {
 
 const handler = createApp({
   service, store, gateway, publicDir: path.join(root, "..", "public"),
-  config: { secure: prod, trustProxy: env.TRUST_PROXY === "1" }
+  config: { secure: prod, trustProxy: env.TRUST_PROXY === "1", healthInfo: { store: env.DATABASE_URL ? "postgres" : "file", mail: mailer.kind, payments: gateway ? (gateway.kind || "set") : "none", trustProxy: env.TRUST_PROXY === "1", publicUrlSet: !!env.PUBLIC_URL } }
 });
 http.createServer(handler).listen(port, () => console.log(`Shootly on ${publicUrl} | mail: ${mailer.kind}${gateway.mock ? " | mock payments" : ""}`));

@@ -16,7 +16,7 @@ const R=(c,role)=>{if(U(c).role!==role)throw E(403,"Not allowed.");return c.user
 const mailKey=e=>String(e||"").trim().toLowerCase().slice(0,254);
 const A=c=>R(c,"admin"),CR=c=>R(c,"creator"),meOut=c=>({user:service.authenticate(c.token),creator:c.user.role==="creator"?service.myCreator(c.user):null});
 const routes=[
-["GET","/api/health",()=>({ok:true})],
+["GET","/api/health",async()=>{const o={ok:true,...(config.healthInfo||{})};if(store.ping){try{await store.ping();o.db="ok"}catch(e){o.ok=false;o.db="error";o.dbCode=String(e&&(e.code||e.name)||"unknown").slice(0,40)}}return o}],
 ["POST","/api/track",c=>{gate(lim.track,c.ip);service.track(c.body?.e);return{ok:true}},{lazy:true}],
 ["POST","/api/auth/register",async c=>{gate(lim.register,c.ip);if(c.body.agree!==true)throw E(400,"Please accept the Terms and Privacy Policy.","agree");const u=service.register(c.body);service.recordConsent(u.id);const s=service.login({email:c.body.email,password:c.body.password});c.cookie=cookie(s.token,604800);return{user:u}}],
 ["POST","/api/auth/login",async c=>{gate(lim.loginIp,c.ip);const email=String(c.body.email||"").trim().toLowerCase().slice(0,254),k=c.ip+"|"+email,b=lim.loginFail.blocked(k);
@@ -95,4 +95,4 @@ return async function handler(req,res){
   if(out&&out.__raw){res.writeHead(out.__raw.status,out.__raw.headers);return res.end(out.__raw.body)}
   send(res,200,out,ctx.cookie?{"Set-Cookie":ctx.cookie}:{})}
  catch(e){if(e instanceof HttpError){if(e.persist)await Promise.resolve(store.save()).catch(x=>console.error(x));return send(res,e.status,{error:e.message,field:e.field},e.retryAfter?{"Retry-After":String(e.retryAfter)}:{})}
-  console.error(e);send(res,500,{error:"Something went wrong. Try again."})}}}
+  const ref=crypto.randomBytes(3).toString("hex"),dbDown=e&&(/^(ECONN|ENOTFOUND|ETIMEDOUT|EAI_|28|08|53|57)/.test(String(e.code||""))||/SELF_SIGNED|CERT|SSL|database|Connection terminated|timeout/i.test(String(e.code||"")+" "+String(e.message||"")));console.error("["+ref+"]",e);send(res,dbDown?503:500,{error:(dbDown?"We cannot reach our database right now. Please try again in a minute.":"Something went wrong. Try again.")+" (ref "+ref+")",ref})}}}

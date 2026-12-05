@@ -6,7 +6,7 @@ function wrap(d, save, extra = {}) { return { d, id: p => p + (d.seq++), save, .
 export function createStore(file) {
   let d = defaults();
   if (file && fs.existsSync(file)) { try { d = { ...d, ...JSON.parse(fs.readFileSync(file, "utf8")) }; } catch {} }
-  return wrap(d, () => { if (!file) return; const t = file + ".tmp"; fs.writeFileSync(t, JSON.stringify(d)); fs.renameSync(t, file); });
+  return wrap(d, () => { if (!file) return; const t = file + ".tmp"; fs.writeFileSync(t, JSON.stringify(d)); fs.renameSync(t, file); }, { ping: async () => true });
 }
 
 // Postgres store: the whole state lives in one JSONB row with a version number.
@@ -52,7 +52,7 @@ export async function createPgStore(pool) {
     chain = run.catch(() => {});
     return run;
   };
-  return wrap(d, save, { close: () => pool.end() });
+  return wrap(d, save, { close: () => pool.end(), ping: async () => { await pool.query("SELECT 1"); } });
 }
 
 export async function openStore(env, defaultFile) {
